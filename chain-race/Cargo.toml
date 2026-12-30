@@ -1,0 +1,23 @@
+[package]
+name = "giwadex-race"
+version = "1.0.0"
+edition = "2021"
+description = "GIWAdex Chain Race: one Rust source for Solana (SBPF v3) and Solana Classic (SBPF v2)"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+solana-define-syscall = "=5.4.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+overflow-checks = false
+
+[workspace]
