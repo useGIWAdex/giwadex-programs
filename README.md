@@ -1,13 +1,31 @@
-# GIWAdex programs
+<p align="center">
+  <a href="https://giwadex.com"><img src=".github/assets/card.jpg" alt="GIWAdex: every DEX market, on one calm screen" width="100%"></a>
+</p>
 
-The on-chain programs behind two parts of [GIWAdex](https://giwadex.com). The website and its servers live in a private repository; what runs on a chain is here, so anyone can read it and check it.
+<p align="center">
+  <a href="https://github.com/useGIWAdex/giwadex-programs/actions/workflows/tests.yml"><img src="https://github.com/useGIWAdex/giwadex-programs/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-4b5569" alt="Licence: MIT"></a>
+  <a href="https://x.com/useGIWAdex"><img src="https://img.shields.io/badge/X-@useGIWAdex-2b3040" alt="X: @useGIWAdex"></a>
+</p>
+
+<p align="center">
+  <a href="https://giwadex.com">Website</a> ·
+  <a href="https://giwadex.com/docs">Docs</a> ·
+  <a href="https://giwadex.com/race">Chain Race</a> ·
+  <a href="https://giwadex.com/launch">Launch</a> ·
+  <a href="https://t.me/GIWAdexAlerts">Telegram</a>
+</p>
+
+**The on-chain programs behind [GIWAdex](https://giwadex.com), open to read and check.**
+
+GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live in a private repository. The two programs here are the ones we have opened so far.
+
+## Programs
 
 | Folder | What it does | Where it runs |
 | --- | --- | --- |
 | [`chain-race`](chain-race) | Does the same work on two chains, so they can be timed side by side | Solana, Solana Classic |
 | [`pons-splits`](pons-splits) | Splits a coin's creator fees 80 / 20 | Robinhood Chain |
-
-These programs have not been audited by a third party.
 
 ## chain-race
 
@@ -51,15 +69,19 @@ Run the tests:
 
 ```sh
 cd pons-splits
-npm install
+npm ci
 npm test
 ```
 
 Built with solc 0.8.26, optimizer at 200 runs, EVM version cancun and OpenZeppelin 5.6.1. With those settings the creation code of `GiwaPonsSplits` has sha256 `8d92892a2044e6886efd30acb4ee51d8f4a4168e3da9f20a7a789c3a285f0c17`.
 
-## Contact
+## Security
 
-Questions or a problem to report: [@useGIWAdex](https://x.com/useGIWAdex) on X.
+These programs have not been audited by a third party. To report a problem privately, see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), or ask us on X at [@useGIWAdex](https://x.com/useGIWAdex).
 
 ## Licence
 

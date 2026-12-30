@@ -1,0 +1,22 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pons-splits:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pons-splits
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pons-splits/package-lock.json
+      - run: npm ci
+      - run: npm test
