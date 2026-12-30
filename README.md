@@ -18,7 +18,7 @@
 
 **The open code behind [GIWAdex](https://giwadex.com), yours to read and check.**
 
-GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live in a private repository. Here are the parts we have opened so far: two on-chain programs, the code that encrypts messages on the site, and a tool that checks a launch's locked liquidity.
+GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live in a private repository. Here are the parts we have opened so far: two on-chain programs, the code that encrypts messages on the site, a tool that checks a launch's locked liquidity, and the code that draws event winners.
 
 ## What's inside
 
@@ -28,6 +28,7 @@ GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live
 | [`pons-splits`](pons-splits) | Splits a coin's creator fees 80 / 20 | Robinhood Chain |
 | [`message-encryption`](message-encryption) | Encrypts 1:1 messages before they leave your browser | giwadex.com |
 | [`launch-check`](launch-check) | Checks that a launched coin is fixed and its liquidity is locked for good | Your computer |
+| [`fair-draws`](fair-draws) | Draws event winners, so anyone can repeat the draw | giwadex.com, your computer |
 
 ## chain-race
 
@@ -98,6 +99,16 @@ node launch-check/check.mjs GDnUpwJyi9vWb4jTVQjSgpkQF2u9oBTXXZWyicGyeUyS
 ```
 
 The [folder's README](launch-check/README.md) says what each line reads and what it doesn't tell you.
+
+## fair-draws
+
+The rules that pick winners in GIWAdex events: the New Year Wish Tiles draw and the Giwa Kiln Challenge. The New Year draw uses the first Solana block at or after January 2, 2027, 00:00 UTC, so nobody can pick the moment. After the draw, repeat it with:
+
+```sh
+node fair-draws/check-wish.mjs
+```
+
+The [folder's README](fair-draws/README.md) explains both, step by step.
 
 ## Security
 

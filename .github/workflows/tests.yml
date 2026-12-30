@@ -27,11 +27,15 @@ jobs:
       - run: npm test
 
   no-install:
-    name: launch-check
+    name: ${{ matrix.folder }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [launch-check, fair-draws]
     defaults:
       run:
-        working-directory: launch-check
+        working-directory: ${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

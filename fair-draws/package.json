@@ -1,0 +1,10 @@
+{
+  "name": "giwadex-fair-draws",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "wish": "node check-wish.mjs",
+    "kiln": "node check-kiln.mjs"
+  }
+}
