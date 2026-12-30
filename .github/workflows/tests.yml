@@ -25,3 +25,16 @@ jobs:
           cache-dependency-path: ${{ matrix.folder }}/package-lock.json
       - run: npm ci
       - run: npm test
+
+  no-install:
+    name: launch-check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: launch-check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

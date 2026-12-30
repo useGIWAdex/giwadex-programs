@@ -15,6 +15,7 @@ Please include:
 - `chain-race`, live on Solana and Solana Classic
 - `pons-splits`, live on Robinhood Chain
 - `message-encryption`, live on giwadex.com
+- `launch-check`, a tool you run yourself
 
 The two on-chain programs can't be upgraded. If a problem in one is confirmed, the fix is a new deployment at a new address. A fix to the message code goes out with the next release of the site. Either way, this repository will say so.
 

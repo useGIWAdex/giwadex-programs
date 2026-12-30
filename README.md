@@ -18,7 +18,7 @@
 
 **The open code behind [GIWAdex](https://giwadex.com), yours to read and check.**
 
-GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live in a private repository. Here are the parts we have opened so far: two on-chain programs, and the code that encrypts messages on the site.
+GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live in a private repository. Here are the parts we have opened so far: two on-chain programs, the code that encrypts messages on the site, and a tool that checks a launch's locked liquidity.
 
 ## What's inside
 
@@ -27,6 +27,7 @@ GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live
 | [`chain-race`](chain-race) | Does the same work on two chains, so they can be timed side by side | Solana, Solana Classic |
 | [`pons-splits`](pons-splits) | Splits a coin's creator fees 80 / 20 | Robinhood Chain |
 | [`message-encryption`](message-encryption) | Encrypts 1:1 messages before they leave your browser | giwadex.com |
+| [`launch-check`](launch-check) | Checks that a launched coin is fixed and its liquidity is locked for good | Your computer |
 
 ## chain-race
 
@@ -87,6 +88,16 @@ cd message-encryption
 npm ci
 npm run verify
 ```
+
+## launch-check
+
+Coins launched on GIWAdex's own launchpad open their pools with the liquidity locked for good. Check any of them straight from Solana:
+
+```sh
+node launch-check/check.mjs GDnUpwJyi9vWb4jTVQjSgpkQF2u9oBTXXZWyicGyeUyS
+```
+
+The [folder's README](launch-check/README.md) says what each line reads and what it doesn't tell you.
 
 ## Security
 
