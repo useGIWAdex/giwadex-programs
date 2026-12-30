@@ -28,3 +28,18 @@ test("a message opens only with its key, conversation, epoch and side — any ch
   const c = K.b64.from(enc.c); c[3] ^= 1; await assert.rejects(K.decMsg(ck, { ...enc, c: K.b64.to(c) }, { cid: "c1", side: "a" }));
   const big = await K.encMsg(ck, { x: "😀".repeat(500) }, { cid: "c1", e: 1, kid, side: "a" }); assert.ok(K.encOk(big), "the longest message fits");
 });
+
+test("a conversation key carries its maker's proof: both sides accept it, nobody else can make one", async () => {
+  const a = await K.keysOf(K.rand(32)), b = await K.keysOf(K.rand(32)), srv = await K.keysOf(K.rand(32)), { ck, kid } = K.newConvKey(), v = { cid: "c1", e: 3, kid, by: "a" };
+  const au = await K.authConv(a, b.pk, ck, v); assert.ok(K.proofOk(au));
+  assert.equal(await K.authOk(b, a.pk, ck, v, au), true); assert.equal(await K.authOk(a, b.pk, ck, v, au), true, "the maker reads its own on another device");
+  for (const [w, c, x] of [["another key", K.rand(32), v], ["another epoch", ck, { ...v, e: 4 }], ["another conversation", ck, { ...v, cid: "c2" }], ["another id", ck, { ...v, kid: "zzzzzzzz" }], ["the other side's name", ck, { ...v, by: "b" }]]) assert.equal(await K.authOk(b, a.pk, c, x, au), false, w);
+  // the server knows both public keys but no secret: whatever it signs with its own key fails on both screens
+  for (const p of [await K.authConv(srv, b.pk, ck, v), await K.authConv(srv, a.pk, ck, v), "", undefined, "A".repeat(43) + "="]) { assert.equal(await K.authOk(b, a.pk, ck, v, p), false); assert.equal(await K.authOk(a, b.pk, ck, v, p), false); }
+});
+
+test("the safety number: the same on both screens, different when either key was swapped", async () => {
+  const a = await K.keysOf(K.rand(32)), b = await K.keysOf(K.rand(32)), m = await K.keysOf(K.rand(32)), n = await K.safetyNumber(a.pk, b.pk, "c1");
+  assert.equal(n.length, 12); assert.ok(n.every((x) => /^\d{5}$/.test(x))); assert.deepEqual(await K.safetyNumber(b.pk, a.pk, "c1"), n);
+  assert.notDeepEqual(await K.safetyNumber(a.pk, m.pk, "c1"), n); assert.notDeepEqual(await K.safetyNumber(m.pk, b.pk, "c1"), n); assert.notDeepEqual(await K.safetyNumber(a.pk, b.pk, "c2"), n);
+});

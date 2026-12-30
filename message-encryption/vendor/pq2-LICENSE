@@ -1,4 +1,4 @@
-vendor/pq1.js bundles @noble/post-quantum 0.8.0 with @noble/curves 2.5.0 and @noble/hashes 2.5.0 (esbuild, tools/pq/entry.mjs).
+vendor/pq2.js bundles @noble/post-quantum 0.8.0 with @noble/curves 2.5.0 and @noble/hashes 2.5.0 (esbuild, tools/pq/entry2.mjs).
 
 The MIT License (MIT)
 
