@@ -6,17 +6,22 @@ on:
 permissions:
   contents: read
 jobs:
-  pons-splits:
+  tests:
+    name: ${{ matrix.folder }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [pons-splits, message-encryption]
     defaults:
       run:
-        working-directory: pons-splits
+        working-directory: ${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: pons-splits/package-lock.json
+          cache-dependency-path: ${{ matrix.folder }}/package-lock.json
       - run: npm ci
       - run: npm test

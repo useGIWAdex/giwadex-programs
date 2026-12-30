@@ -16,16 +16,17 @@
   <a href="https://t.me/GIWAdexAlerts">Telegram</a>
 </p>
 
-**The on-chain programs behind [GIWAdex](https://giwadex.com), open to read and check.**
+**The open code behind [GIWAdex](https://giwadex.com), yours to read and check.**
 
-GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live in a private repository. The two programs here are the ones we have opened so far.
+GIWAdex is a DEX for Solana and Solana Classic. The website and its servers live in a private repository. Here are the parts we have opened so far: two on-chain programs, and the code that encrypts messages on the site.
 
-## Programs
+## What's inside
 
 | Folder | What it does | Where it runs |
 | --- | --- | --- |
 | [`chain-race`](chain-race) | Does the same work on two chains, so they can be timed side by side | Solana, Solana Classic |
 | [`pons-splits`](pons-splits) | Splits a coin's creator fees 80 / 20 | Robinhood Chain |
+| [`message-encryption`](message-encryption) | Encrypts 1:1 messages before they leave your browser | giwadex.com |
 
 ## chain-race
 
@@ -75,9 +76,21 @@ npm test
 
 Built with solc 0.8.26, optimizer at 200 runs, EVM version cancun and OpenZeppelin 5.6.1. With those settings the creation code of `GiwaPonsSplits` has sha256 `8d92892a2044e6886efd30acb4ee51d8f4a4168e3da9f20a7a789c3a285f0c17`.
 
+## message-encryption
+
+1:1 messages on GIWAdex are encrypted in the browser once both wallets turn it on, with a post-quantum key exchange (ML-KEM-768 with X25519) and AES-GCM. The [folder's README](message-encryption/README.md) explains how it works and what the server stores.
+
+Compare the live site with the files here:
+
+```sh
+cd message-encryption
+npm ci
+npm run verify
+```
+
 ## Security
 
-These programs have not been audited by a third party. To report a problem privately, see [SECURITY.md](SECURITY.md).
+This code has not been audited by a third party. To report a problem privately, see [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

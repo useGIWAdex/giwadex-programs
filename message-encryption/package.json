@@ -1,0 +1,13 @@
+{
+  "name": "giwadex-message-encryption",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test", "verify": "node verify.mjs" },
+  "devDependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.8.0",
+    "esbuild": "0.24.2"
+  }
+}
